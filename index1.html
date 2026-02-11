@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>古澤けんと建築設計｜Furusawa Kento Architecture</title>
+    <meta name="description" content="古澤けんと（愛知県出身）の建築設計スタジオ。住宅・小規模店舗・改修の設計、空間のリノベーションを行います。" />
+
+    <style>
+        /* ====== Minimal, scalable design system ====== */
+        :root {
+            --bg: #0b0c0f;
+            --panel: #11131a;
+            --text: #e9ecf1;
+            --muted: #aab2c2;
+            --line: rgba(233, 236, 241, .14);
+            --accent: #c9d4ff;
+            --max: 1100px;
+            --radius: 18px;
+            --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 70% -10%, rgba(201, 212, 255, .14), transparent 55%),
+                radial-gradient(900px 500px at 10% 10%, rgba(255, 255, 255, .06), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            letter-spacing: .02em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 22px 18px 80px;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(to bottom, rgba(11, 12, 15, .82), rgba(11, 12, 15, .25));
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1
+        }
+
+        .brand strong {
+            font-size: 14px;
+            letter-spacing: .12em
+        }
+
+        .brand span {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .menu {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .menu a {
+            padding: 8px 10px;
+            border-radius: 12px;
+        }
+
+        .menu a:hover {
+            background: rgba(233, 236, 241, .06);
+            color: var(--text)
+        }
+
+        .hero {
+            padding: 48px 0 24px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-main {
+            padding: 28px 26px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+            letter-spacing: .04em
+        }
+
+        .lead {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8
+        }
+
+        .cta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(233, 236, 241, .06);
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: rgba(233, 236, 241, .10)
+        }
+
+        .btn.primary {
+            background: rgba(201, 212, 255, .16);
+            border-color: rgba(201, 212, 255, .35);
+        }
+
+        .hero-side {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .visual {
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background:
+                linear-gradient(135deg, rgba(201, 212, 255, .18), rgba(255, 255, 255, .03) 55%, rgba(0, 0, 0, .0)),
+                radial-gradient(700px 240px at 20% 20%, rgba(255, 255, 255, .12), transparent 60%),
+                rgba(17, 19, 26, .55);
+            min-height: 190px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual::after {
+            content: "";
+            position: absolute;
+            inset: -40px -90px auto auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 212, 255, .22), transparent 60%);
+            filter: blur(1px);
+        }
+
+        .meta {
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: rgba(17, 19, 26, .45);
+        }
+
+        .meta .k {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .meta .v {
+            margin-top: 6px;
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        section {
+            margin-top: 26px
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: .12em
+        }
+
+        .section-head p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .about {
+            padding: 20px
+        }
+
+        .about p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 14px
+        }
+
+        .list {
+            margin-top: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(233, 236, 241, .04);
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .chip span {
+            color: var(--muted);
+            font-size: 12px;
+            display: block;
+            margin-top: 4px
+        }
+
+        .works {
+            padding: 18px
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .work {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(17, 19, 26, .40);
+            transition: transform .18s ease, background .18s ease;
+        }
+
+        .work:hover {
+            transform: translateY(-2px);
+            background: rgba(17, 19, 26, .55)
+        }
+
+        .thumb {
+            aspect-ratio: 4/3;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(0, 0, 0, 0)),
+                radial-gradient(500px 180px at 30% 20%, rgba(201, 212, 255, .18), transparent 60%),
+                rgba(12, 13, 16, .65);
+            position: relative;
+        }
+
+        .thumb::before {
+            content: "写真差し替え予定";
+            position: absolute;
+            inset: auto 12px 12px 12px;
+            font-size: 12px;
+            color: rgba(233, 236, 241, .72);
+            padding: 8px 10px;
+            border: 1px solid rgba(233, 236, 241, .18);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .22);
+            width: fit-content;
+        }
+
+        .work .info {
+            padding: 12px 12px 14px
+        }
+
+        .work .title {
+            margin: 0;
+            font-size: 13px;
+            letter-spacing: .06em
+        }
+
+        .work .desc {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .services {
+            padding: 20px
+        }
+
+        .services ul {
+            margin: 10px 0 0 18px;
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 14px
+        }
+
+        .services strong {
+            color: var(--text)
+        }
+
+        .contact {
+            padding: 20px
+        }
+
+        .contact small {
+            color: var(--muted)
+        }
+
+        form {
+            margin-top: 12px;
+            display: grid;
+            gap: 10px
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(17, 19, 26, .40);
+            color: var(--text);
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        .footer {
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ====== Responsive ====== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 30px
+            }
+
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width: 560px) {
+            .menu {
+                gap: 6px
+            }
+
+            .menu a {
+                padding: 8px
+            }
+
+            h1 {
+                font-size: 26px
+            }
+
+            .works-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="brand" href="#top" aria-label="トップへ">
+                <strong>FURUSAWA KENTO</strong>
+                <span>Architecture & Design</span>
+            </a>
+            <nav class="menu" aria-label="サイトメニュー">
+                <a href="#about">About</a>
+                <a href="#works">Works</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="wrap">
+        <!-- HERO -->
+        <div class="hero">
+            <div class="card hero-main">
+                <h1>静けさと光を、設計する。</h1>
+                <p class="lead">
+                    古澤けんと（愛知県出身）の建築設計スタジオ。<br />
+                    小さな住宅、改修、店舗など、暮らしと営みの輪郭を整える設計を行います。
+                </p>
+
+                <div class="cta">
+                    <a class="btn primary" href="#works">実例を見る</a>
+                    <a class="btn" href="#contact">相談する</a>
+                    <a class="btn" href="#about">プロフィール</a>
+                </div>
+            </div>
+
+            <div class="card hero-side">
+                <div class="visual" role="img" aria-label="トップビジュアル（写真差し替え予定）"></div>
+
+                <div class="meta">
+                    <div class="k">Studio Note</div>
+                    <div class="v">
+                        いまはミニマムな仮サイト。<br />
+                        将来的に「プロジェクト詳細」「ブログ」「採用」などを追加して拡張します。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section id="about" class="card about">
+            <div class="section-head">
+                <h2>ABOUT</h2>
+                <p>古澤けんと｜建築設計</p>
+            </div>
+
+            <p>
+                建築は、機能だけでなく時間の重なり方までデザインできると考えています。
+                素材の触感、光の入り方、音の残り方まで含めて、長く愛される空間を目指します。
+                （ここは後で経歴・受賞・メディア掲載などを増やしていける欄です）
+            </p>
+
+            <div class="list">
+                <div class="chip">
+                    Profile
+                    <span>古澤けんと｜愛知県出身｜建築設計・空間デザイン</span>
+                </div>
+                <div class="chip">
+                    Focus
+                    <span>住宅 / 小規模店舗 / リノベーション / 内装 / 設計監理</span>
+                </div>
+                <div class="chip">
+                    Philosophy
+                    <span>「余白」「自然光」「動線」「素材感」を大切にした設計</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKS -->
+        <section id="works" class="card works">
+            <div class="section-head">
+                <h2>WORKS</h2>
+                <p>模擬の施工例（あとで写真と文章を差し替え）</p>
+            </div>
+
+            <div class="works-grid">
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">House / Aichi</p>
+                        <p class="desc">自然光のグラデーションをつくる小さな住宅。</p>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">Renovation / Tokyo</p>
+                        <p class="desc">既存の骨格を活かして“静けさ”を更新する改修。</p>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">Studio / Small Space</p>
+                        <p class="desc">小さな面積でも奥行きを感じるワークスペース。</p>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">Cafe / Fit-out</p>
+                        <p class="desc">素材感のレイヤーで居心地をつくる内装。</p>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">Gallery / Lighting</p>
+                        <p class="desc">展示に合わせて光を調律するミニマルな計画。</p>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="thumb"></div>
+                    <div class="info">
+                        <p class="title">Public / Concept</p>
+                        <p class="desc">街の流れを読み、居場所を増やすコンセプト提案。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="card services">
+            <div class="section-head">
+                <h2>SERVICES</h2>
+                <p>小さく始めて、将来拡張</p>
+            </div>
+            <ul>
+                <li><strong>建築設計</strong>：新築、増改築、確認申請対応（範囲は後で調整）</li>
+                <li><strong>リノベーション</strong>：現地調査〜設計〜監理</li>
+                <li><strong>内装・家具</strong>：素材提案、ディテール検討</li>
+                <li><strong>相談</strong>：土地探し前の壁打ち、予算整理、方向性づくり</li>
+            </ul>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="card contact">
+            <div class="section-head">
+                <h2>CONTACT</h2>
+                <p>このフォームは“見た目の模擬”です</p>
+            </div>
+            <small>
+                ※ HTMLだけなので送信は動きません。後でメール送信（PHP）やフォームサービス（Googleフォーム/フォーム運用）に差し替えできます。
+            </small>
+
+            <form>
+                <div>
+                    <label for="name">お名前</label>
+                    <input id="name" name="name" placeholder="例：山田 太郎" />
+                </div>
+                <div>
+                    <label for="email">メール</label>
+                    <input id="email" name="email" placeholder="example@email.com" />
+                </div>
+                <div>
+                    <label for="msg">内容</label>
+                    <textarea id="msg" name="msg" placeholder="相談内容・計画地・希望時期など"></textarea>
+                </div>
+                <button class="btn primary" type="button" aria-disabled="true">
+                    送信（模擬）
+                </button>
+            </form>
+        </section>
+
+        <footer class="footer">
+            <div>© <span id="y"></span> Furusawa Kento Architecture</div>
+            <div>Made with HTML only (single file mock)</div>
+        </footer>
+    </main>
+
+    <script>
+        // 年号だけ自動（なくてもOKだけど、あると便利）
+        document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
